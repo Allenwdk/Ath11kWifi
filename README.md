@@ -1,8 +1,11 @@
-# Ath12kWifi
+# Ath11kWifi
 
-Linux ath12k, mac80211 and cfg80211 on XNU, with userspace authentication
-through wpa_supplicant 2.12. Board callbacks provide power, PCIe, BAR access,
-MSI, DMA, firmware loading and the native network interface.
+Linux ath11k (WCN6750 AHB) and ath12k, mac80211 and cfg80211 on XNU, with
+userspace authentication through wpa_supplicant 2.12 — forked from
+[UniXNU/Ath12kWifi](https://github.com/UniXNU/Ath12kWifi) with Xiaomi Pad 7
+(`uke`) WCN6750 support. Board callbacks provide power, transport (AHB/WPSS or
+PCIe), BAR access, MSI/IRQ, DMA, firmware loading and the native network
+interface.
 
 [Component documentation](https://unixnu.com/drivers/ath12k-wifi) describes
 board integration; the [catalog](https://unixnu.com/reference/components)
@@ -123,6 +126,8 @@ Data firmware startup, throughput, jitter and heat.
 
 ## Uke (WCN6750) notes
 
-On `uke` (Xiaomi Pad 7, SM7675), WCN6750 Wi-Fi integrates through WPSS / SMEM
-GLINK and board SMMU / DMA callbacks, with non-cone sparse checkout patterns
-for locked source directories and individual files.
+On `uke` (Xiaomi Pad 7, SM7675), `tools/prepare-ath11k.py` stages the locked
+Linux `ath11k` core and WCN6750 AHB sources alongside the shared `mac80211`,
+`cfg80211` and `wpa_supplicant` XNU shim. WCN6750 Wi-Fi integrates through
+WPSS / SMEM GLINK and board SMMU / DMA callbacks, with non-cone sparse checkout
+patterns for locked source directories and individual files.
