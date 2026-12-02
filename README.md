@@ -1,11 +1,5 @@
 # Ath12kWifi
 
-On the `feat/uke-wifi-20261106` development branch, the uke board first
-brings up WCN6750 WPSS through SMEM GLINK. The production manifest below
-still selects the upstream ath12k PCI/MHI backend; an ath11k AHB/hybrid
-backend is pending. The source fetcher selects non-cone sparse patterns
-because the lock includes both directories and individual source files.
-
 Linux ath12k, mac80211 and cfg80211 on XNU, with userspace authentication
 through wpa_supplicant 2.12. Board callbacks provide power, PCIe, BAR access,
 MSI, DMA, firmware loading and the native network interface.
@@ -126,3 +120,9 @@ On sheng with 24A446, device checks cover Wi-Fi toggling, SSID scanning,
 WPA2 association, DHCP, traffic and join-result delivery. Current device
 checks pending: cancellation/timeout completion, runtime signal display,
 Data firmware startup, throughput, jitter and heat.
+
+## Uke (WCN6750) notes
+
+On `uke` (Xiaomi Pad 7, SM7675), WCN6750 Wi-Fi integrates through WPSS / SMEM
+GLINK and board SMMU / DMA callbacks, with non-cone sparse checkout patterns
+for locked source directories and individual files.
